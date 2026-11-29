@@ -1,7 +1,9 @@
 """Build the optional Studio 1.3.1 archives from local Studio 1.3.0 release products.
 
 Example: python tools/package_studio_data.py --source-release /path/to/1.3.0/release
-Run with Python 3.11+ and rayoptics==0.9.8. No network or personal workspace is read.
+Requires Python 3.11+ and rayoptics==0.9.8. The published byte-for-byte build used
+CPython 3.12.13, SQLite 3.52.0 and zlib 1.3.1. Reads only the local release inputs
+and the installed RayOptics distribution.
 """
 
 import argparse
@@ -36,6 +38,16 @@ STOCK = "examples/sasian-triplet/original/"
 FOCUS_SOURCE = "Sasian-Triplet-focus20/"
 PUPIL = "Sasian-Triplet-focus20.pupil.diffraction.optics.json"
 PUPIL_REPORT = "Sasian-Triplet-focus20-pupil-diagnostics.json"
+ZOOM_REPORT = "Patent-lens-comparison.html"
+STOCK_DIFFRACTION = "Sasian-Triplet-thermal.diffraction.optics.json"
+STOCK_GEOMETRIC = "Sasian-Triplet-thermal.geometric.optics.json"
+LOOSE_INPUTS = {
+    ZOOM_REPORT: "9b6632629a4ea102433d85dc68da2b980a7316035094497deec884f98d42ab43",
+    PUPIL: "c5efb5a6c3881cfe61c31cb4db4bf5c9e665ac83afab4194c6055a3692f6b000",
+    PUPIL_REPORT: "a11e1edd048d6d87304805960731a17e7fd13c34ff159c7ec8c35b62b0371a09",
+    STOCK_DIFFRACTION: "f495fc25e7f9414e70a33f87d5504fa200ba1928c22582c5e0bbaf981c6662b3",
+    STOCK_GEOMETRIC: "15b4010536f1668a8cb2f311f3152917e1ee3ab99143a41fa646943ce1d49ee2",
+}
 PRIVACY = (
     "Rebased reviewed_gap_source.variables_csv on exports/ in 90 configuration surface records. "
     "All other logical SQLite content matches the original analysis input. "
@@ -341,8 +353,7 @@ def examples(release, archive):
         data = Path(dist.locate_file(path)).read_bytes()
         require(digest(data) == sha, f"Upstream RayOptics 0.9.8 artifact {path}")
         result[name] = asset(data, "rayoptics 0.9.8 distribution!" + path)
-    for method in ("geometric", "diffraction"):
-        name = f"Sasian-Triplet-thermal.{method}.optics.json"
+    for name in (STOCK_GEOMETRIC, STOCK_DIFFRACTION):
         result[STOCK + name] = asset((release / name).read_bytes(), name)
     guide = """# Sasian Triplet thermal imaging
 
@@ -396,7 +407,7 @@ def result_files(release, studio, tables, example):
     require(
         tables.read("report.html") == files["patent_report.html"].data, "Report variants disagree"
     )
-    auxiliary = "Patent-lens-comparison.html"
+    auxiliary = ZOOM_REPORT
     original = (release / auxiliary).read_bytes()
     old_link = (
         '<a href="http://127.0.0.1:8766/#patents?status=measured">Studio에서 추적 사례 열기</a>'
@@ -473,8 +484,10 @@ def main():
     args = parser.parse_args()
     release = args.source_release
     args.output.mkdir(parents=True, exist_ok=True)
-    for name, sha in SOURCE_HASH.items():
-        require(digest((release / name).read_bytes()) == sha, f"Unexpected source archive {name}")
+    for name, sha in (SOURCE_HASH | LOOSE_INPUTS).items():
+        require(
+            digest((release / name).read_bytes()) == sha, f"Unexpected source release file {name}"
+        )
     with (
         tempfile.TemporaryDirectory(dir=args.output) as tmp,
         ZipFile(release / STUDIO) as studio,
