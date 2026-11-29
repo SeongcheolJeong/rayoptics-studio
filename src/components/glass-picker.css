@@ -1,0 +1,182 @@
+.st-glass-editor {
+  margin-bottom: 12px;
+  color: #42465a;
+}
+.st-glass-line,
+.st-glass-source {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.st-glass-line {
+  margin-bottom: 5px;
+}
+.st-glass-line > label,
+.st-glass-source > span {
+  font-size: 11px;
+  font-weight: 550;
+  color: #64697a;
+}
+.st-glass-line button,
+.st-glass-picker header button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  color: #534ab3;
+  font: inherit;
+  cursor: pointer;
+}
+.st-glass-line button {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 0 2px 4px;
+}
+.st-glass-source {
+  margin-top: 4px;
+}
+.st-glass-editor > input,
+.st-glass-source input,
+.st-glass-filters select {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid #dce0e9;
+  border-radius: 6px;
+  background: white;
+  color: #383b50;
+  padding: 6px 9px;
+  font-size: 12px;
+}
+.st-glass-editor > input {
+  width: 100%;
+  min-height: 32px;
+}
+.st-glass-source input {
+  width: 58%;
+  min-height: 27px;
+}
+.st-glass-picker {
+  width: min(450px, calc(100vw - 28px));
+  max-height: calc(100dvh - 30px);
+  padding: 18px;
+  color: #33364a;
+  background: #fff;
+  border: 1px solid #dce0e9;
+  border-radius: 12px;
+  box-shadow: 0 20px 84px #22243f38;
+}
+.st-glass-picker::backdrop {
+  background: #1e213e54;
+}
+.st-glass-picker header,
+.st-glass-picker footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.st-glass-picker header h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+}
+.st-glass-picker header button {
+  color: #656a7d;
+  border-radius: 5px;
+  padding: 4px;
+}
+.st-glass-filters {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 7px;
+  margin: 15px 0 9px;
+}
+.st-glass-filters > label {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 0 9px;
+  border: 1px solid #dce0e9;
+  border-radius: 6px;
+  background: #fff;
+  color: #767b8c;
+}
+.st-glass-filters > label:focus-within {
+  border-color: #7164c3;
+}
+.st-glass-filters input {
+  min-width: 0;
+  width: 100%;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #373b4f;
+  outline: none;
+  font-size: 12px;
+}
+.st-glass-cols,
+.st-glass-list button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px 60px;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 7px 10px;
+  text-align: right;
+}
+.st-glass-cols {
+  border-bottom: 1px solid #e5e7ed;
+  color: #73778a;
+  font-size: 11px;
+  font-weight: 550;
+}
+.st-glass-cols > :first-child,
+.st-glass-list strong {
+  text-align: left;
+}
+.st-glass-list {
+  max-height: min(42vh, 310px);
+  min-height: 52px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.st-glass-list button {
+  min-height: 34px;
+  border: 0;
+  border-bottom: 1px solid #f0f1f5;
+  background: #fff;
+  color: #52576a;
+  border-radius: 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.st-glass-list button:hover,
+.st-glass-list button:focus-visible {
+  background: #eeedff;
+  color: #463ca4;
+}
+.st-glass-list strong {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-weight: 600;
+}
+.st-glass-list strong svg {
+  color: #5b4fcc;
+}
+.st-glass-list p {
+  padding: 12px 10px;
+  font-size: 12px;
+  color: #73778a;
+}
+.st-glass-picker footer {
+  border-top: 1px solid #e6e8ef;
+  padding-top: 9px;
+  margin-top: 2px;
+  min-height: 19px;
+  font-size: 10px;
+  color: #777b8e;
+}

@@ -1,0 +1,254 @@
+.sd-view {
+  container-type: inline-size;
+  min-width: 0;
+}
+.sd-grid-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.sd-plot-card {
+  min-width: 0;
+  border: 1px solid #dee2ec;
+  border-radius: 8px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.sd-plot-card header {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 7px 12px;
+  border-bottom: 1px solid #e5e7ee;
+}
+.sd-plot-card h3 {
+  margin: 0;
+  color: #3b4052;
+  font-size: 13px;
+  font-weight: 600;
+}
+.sd-switch {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid #e0e0ea;
+  background: #f2f2f8;
+  border-radius: 5px;
+}
+.sd-switch button {
+  padding: 3px 5px;
+  font: 10px var(--mono);
+  border-radius: 3px;
+  color: #6a6b80;
+}
+.sd-switch button[aria-pressed="true"] {
+  color: #514785;
+  background: #fff;
+  box-shadow: 0 1px 3px #2c2d461a;
+}
+.sd-heat,
+.sd-mtf {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: auto;
+}
+.sd-heat {
+  max-height: 285px;
+}
+.sd-mtf {
+  max-height: 318px;
+}
+.sd-field-image {
+  image-rendering: pixelated;
+}
+.sd-tick {
+  font: 10px var(--mono);
+  fill: #66738a;
+}
+.sd-grid line {
+  stroke: #dfe4ed;
+  stroke-width: 0.8;
+}
+.sd-color-key {
+  padding: 0 18px 12px;
+  color: #626b7c;
+}
+.sd-color-key > span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 10px;
+}
+.sd-color-key > i {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+}
+.sd-color-key > div {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3px;
+}
+.sd-color-key b,
+.sd-mtf-key {
+  font: 10px var(--mono);
+}
+.sd-mtf-key {
+  color: #626b7c;
+  display: flex;
+  justify-content: center;
+  gap: 17px;
+  padding: 8px 12px 16px;
+}
+.sd-mtf-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sd-mtf-key i {
+  width: 16px;
+  border-bottom: 2px solid #564ab6;
+}
+.sd-mtf-key span + span i {
+  border-bottom: 2px dashed #098577;
+}
+.sd-stats {
+  margin: 12px 0 0;
+  padding: 12px 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid #e3e5ed;
+}
+.sd-stats > div {
+  padding-inline: 12px;
+}
+.sd-stats > div + div {
+  border-left: 1px solid #e3e5ed;
+}
+.sd-stats dt {
+  font-size: 11px;
+  color: #656d80;
+}
+.sd-stats dd {
+  margin: 5px 0 0;
+  font: 14px var(--mono);
+  color: #32405a;
+}
+.sd-stats small {
+  color: #626b7c;
+  font-size: 10px;
+}
+.sd-pupil {
+  margin-top: 10px;
+  color: #48546a;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.sd-pupil-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+.sd-pupil-count {
+  font-weight: 600;
+}
+.sd-pupil-count strong {
+  color: #343863;
+  font-family: var(--mono);
+}
+.sd-pupil-surface {
+  border-radius: 4px;
+  padding: 1px 6px;
+  background: #eef1f7;
+  color: #4b5672;
+  font-size: 11px;
+}
+.sd-pupil p {
+  margin: 4px 0 0;
+}
+.sd-pupil > p,
+.sd-pupil-complete {
+  font-size: 11px;
+  color: #626c7d;
+}
+.sd-pupil-partial {
+  margin-top: 6px;
+  padding: 7px 10px;
+  background: #fff5e9;
+  border-left: 3px solid #ba7a2f;
+  color: #754e22;
+}
+.sd-pupil-partial p,
+.sd-pupil-partial details {
+  font-size: 11px;
+}
+.sd-pupil-partial summary {
+  width: fit-content;
+  margin-top: 3px;
+  cursor: pointer;
+}
+.sd-pupil-partial ul {
+  margin: 5px 0 0;
+  padding-left: 17px;
+}
+.sd-method {
+  margin: 0;
+  padding: 8px 0 2px;
+  font-size: 11px;
+  color: #677183;
+  line-height: 1.5;
+}
+.sd-warnings {
+  background: #fff7e9;
+  border: 1px solid #f0e0be;
+  padding: 8px 12px;
+  border-radius: 5px;
+  color: #715936;
+  margin-top: 8px;
+}
+.sd-warnings p {
+  font-size: 11px;
+  line-height: 1.5;
+}
+@container (max-width: 570px) {
+  .sd-grid-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sd-heat {
+    max-height: 270px;
+  }
+  .sd-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 0;
+  }
+  .sd-stats > div:nth-child(3) {
+    border: 0;
+  }
+}
+
+.sd-thermal-evidence {
+  color: #626b7c;
+  font-size: 11px;
+  line-height: 1.55;
+  padding: 7px 0;
+  border-top: 1px solid #e3e5ed;
+  margin-top: 5px;
+}
+.sd-thermal-evidence summary {
+  cursor: pointer;
+  color: #565376;
+}
+.sd-thermal-evidence ul {
+  margin: 5px 0;
+  padding-left: 16px;
+}
+.sd-thermal-evidence p {
+  margin: 4px 0;
+}

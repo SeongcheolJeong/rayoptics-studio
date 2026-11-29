@@ -1,0 +1,69 @@
+.st-tolerance .st-analysis-controls {
+  align-items: flex-end;
+  padding-bottom: 4px;
+}
+.st-tolerance .st-primary {
+  height: 31px;
+}
+.st-tol-method,
+.st-tol-failures {
+  margin: 12px 0 15px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--dim);
+}
+.st-tol-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 17px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.st-tol-metrics > div {
+  display: grid;
+  gap: 6px;
+  padding: 13px;
+}
+.st-tol-metrics > div + div {
+  border-left: 1px solid var(--line);
+}
+.st-tol-metrics span {
+  color: var(--dim);
+  font-size: 11px;
+}
+.st-tol-metrics strong {
+  font: 600 20px var(--mono);
+}
+.st-tol-metrics small {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--dim);
+}
+.st-tol-table {
+  min-width: 440px;
+}
+.st-tol-table .tol-higher {
+  color: #995421;
+}
+.st-tol-table .tol-lower {
+  color: #167258;
+}
+.st-tol-failures summary {
+  cursor: pointer;
+  color: #995421;
+}
+.st-tol-failures p {
+  margin-top: 5px;
+}
+@media (max-width: 730px) {
+  .st-tolerance .st-tol-table th:last-child,
+  .st-tolerance .st-tol-table td:last-child {
+    display: table-cell;
+  }
+  .st-tol-metrics > div {
+    padding: 8px;
+  }
+  .st-tol-metrics strong {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rayoptics-studio"
+version = "1.3.1"
+description = "Local lens design, ray-traced analysis and optimization for RayOptics"
+readme = "README.md"
+requires-python = ">=3.12"
+dynamic = ["dependencies"]
+
+[project.urls]
+Repository = "https://github.com/SeongcheolJeong/rayoptics-studio"
+
+[project.optional-dependencies]
+test = ["httpx>=0.28,<1"]
+
+[project.scripts]
+rayoptics-studio = "rayoptics_studio.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+packages = ["rayoptics_studio", "rayoptics_studio.web"]
+package-dir = { rayoptics_studio = "backend/app", "rayoptics_studio.web" = "dist" }
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["backend/requirements.txt"] }
+
+[tool.setuptools.package-data]
+"rayoptics_studio.web" = ["index.html", "assets/*.js", "assets/*.css"]
